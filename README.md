@@ -1,2 +1,126 @@
-# customer-churn-prediction
-End-to-end machine learning project for customer churn analysis and prediction, featuring data ingestion, preprocessing, model development, and evaluation.
+# Customer Churn Prediction
+
+A machine learning project focused on predicting customer churn using customer information, services, and contract data.
+
+## Project Overview
+
+Customer churn refers to customers discontinuing their relationship with a company. The goal of this project is to develop a machine learning model capable of identifying customers who are more likely to churn.
+
+This project follows a modular and reproducible data science workflow, from data ingestion and validation to preprocessing and model development.
+
+## Project Status
+
+**Current version:** `v0.1.0`
+
+**Status:** Initial data pipeline implementation.
+
+### Version 0.1.0 – Features
+
+- Project structure and initial configuration.
+- Data ingestion from multiple CSV sources.
+- Unit tests for data ingestion.
+
+## Project Structure
+
+```text
+customer-churn-prediction/
+│
+├── data/
+│   └── raw/
+|       ├── contract.csv
+|       ├── internet.csv
+|       ├── personal.csv
+│       └── phone.csv
+│
+├── src/
+│   └── data/
+│       └── load_data.py
+│
+├── tests/
+│   ├── test_load_data.py
+│   └── test_clean_data.py
+│
+├── .gitignore
+├── requirements.txt
+├── LICENSE
+└── README.md
+```
+
+## Data Sources
+
+The project uses four CSV files containing different aspects of customer information:
+
+- **Personal:** Customer demographic information.
+- **Contract:** Customer contract details.
+- **Phone:** Phone service information.
+- **Internet:** Internet service information.
+
+The datasets are integrated during the preprocessing stage.
+
+> Note: Raw datasets ARE included in this repository. They are a variation based on the IBM Telco classic project.
+
+## Installation
+
+Clone the repository:
+
+```bash
+git clone <repository-url>
+cd customer-churn-prediction
+```
+
+Create and activate a virtual environment:
+
+```bash
+python -m venv .venv
+```
+
+Windows:
+
+```bash
+.venv\Scripts\activate
+```
+
+Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+## Running Tests
+
+Run the unit tests using pytest:
+
+```bash
+pytest
+```
+
+## Technologies
+
+- Python
+- Pandas
+- NumPy
+- Scikit-learn
+- Pytest
+- Git
+
+## Future Development
+
+Planned improvements for upcoming versions:
+- Data integration
+- Data validation post integration
+- Data cleaning
+- Data validation post cleaning
+- Exploratory Data Analysis (EDA).
+- Feature engineering.
+- Model training and evaluation.
+- Hyperparameter optimization.
+- Experiment tracking with MLflow.
+- Model interpretation and feature importance.
+
+## Author
+
+**Ramón Correa**
+
+Data Analyst/ Data Scientist
+
+[GitHub](https://github.com/matematik-isto)

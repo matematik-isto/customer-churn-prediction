@@ -1,7 +1,7 @@
 # tests/test_load_data.py
 
 # run from root folder with the command: pytest tests/test_load_csv.py -v
-import pandas as pd  # type: ignore[import-untyped]
+import pandas as pd
 import pytest
 from pathlib import Path
 from src.data.load_data import load_csv

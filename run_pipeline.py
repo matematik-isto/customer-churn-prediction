@@ -1,0 +1,27 @@
+# run_pipeline.py
+
+from pathlib import Path
+
+from src.data.load_data import load_data
+from src.data.clean_data import clean_all_data
+from src.data.save_data import save_clean_raw_data
+
+
+PROJECT_ROOT = Path(__file__).resolve().parent
+
+
+def run_pipeline():
+    """Execute the data ingestion and cleaning pipeline."""
+
+    raw_data = load_data(PROJECT_ROOT / "data" / "raw")
+
+    cleaned_data = clean_all_data(raw_data)
+
+    save_clean_raw_data(
+        cleaned_data,
+        PROJECT_ROOT / "data" / "interim"
+    )
+
+
+if __name__ == "__main__":
+    run_pipeline()

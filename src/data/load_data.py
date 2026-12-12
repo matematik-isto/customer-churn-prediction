@@ -1,7 +1,7 @@
 # src/data/load_data.py
 
 from pathlib import Path
-import pandas as pd  # type: ignore[import-untyped]
+import pandas as pd
 
 def load_csv(path: str | Path) -> pd.DataFrame:
     """

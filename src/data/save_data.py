@@ -35,6 +35,6 @@ def save_clean_raw_data(
                 f"Cannot save empty DataFrame: '{name}'."
             )
 
-        file_path = output_path / f"{name}.csv"
+        file_path = output_path / f"{name}_clean.csv"
 
         df.to_csv(file_path, index=False)

@@ -2,7 +2,7 @@
 
 # run from root folder with the command: pytest tests/test_load_data.py -v
 from pathlib import Path
-import pandas as pd  # type: ignore[import-untyped]
+import pandas as pd
 
 from src.data.load_data import load_data
 

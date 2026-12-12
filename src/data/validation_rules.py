@@ -11,7 +11,7 @@ CONTRACT_REQUIRED_COLUMNS = [
     "type",
     "paperless_billing",
     "payment_method",
-    "monhtly_charges",
+    "monthly_charges",
     "total_charges"
 ]
 
@@ -33,6 +33,24 @@ CONTRACT_ALLOWED_VALUES = {
     ]
 }
 
+
+CONTRACT_TEXT_COLUMNS = [
+    "type",
+    "paperless_billing",
+    "payment_method"
+]
+
+CONTRACT_NUMERIC_COLUMNS = [
+    "monthly_charges",
+    "total_charges"
+]
+
+CONTRACT_DATE_COLUMNS = [
+    "begin_date",
+    "end_date"
+]
+
+
 # Personal data rules
 PERSONAL_REQUIRED_COLUMNS = [
     "customer_id",
@@ -48,6 +66,19 @@ PERSONAL_ALLOWED_VALUES = {
     "partner": ["yes", "no"],
     "dependents": ["yes", "no"]
 }
+
+PERSONAL_TEXT_COLUMNS = [
+    "gender",
+    "partner",
+    "dependents"
+]
+
+PERSONAL_NUMERIC_COLUMNS = [
+    "senior_citizen"
+]
+
+PERSONAL_DATE_COLUMNS: list = []
+
 
 # Internet data rules
 INTERNET_REQUIRED_COLUMNS = [
@@ -72,6 +103,19 @@ INTERNET_ALLOWED_VALUES = {
 
 }
 
+INTERNET_TEXT_COLUMNS = [
+    "internet_service",
+    "online_security",
+    "online_backup",
+    "device_protection",
+    "tech_support",
+    "streaming_tv",
+    "streaming_movies"
+]
+
+INTERNET_NUMERIC_COLUMNS: list = []
+
+INTERNET_DATE_COLUMNS: list = []
 
 # Phone data rules
 PHONE_REQUIRED_COLUMNS = [
@@ -82,3 +126,11 @@ PHONE_REQUIRED_COLUMNS = [
 PHONE_ALLOWED_VALUES = {
     "multiple_lines": ["yes", "no"]
 }
+
+PHONE_TEXT_COLUMNS = [
+    "multiple_lines"
+]
+
+PHONE_NUMERIC_COLUMNS: list = []
+
+PHONE_DATE_COLUMNS: list = []

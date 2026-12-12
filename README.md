@@ -10,11 +10,11 @@ This project follows a modular and reproducible data science workflow, from data
 
 ## Project Status
 
-**Current version:** `v0.1.0`
+**Current version:** `v0.2.0`
 
-**Status:** Initial data pipeline implementation.
+**Status:** Data cleaning implemented.
 
-### Version 0.1.0 – Features
+### Version 0.2.0 – Features
 
 - Project structure and initial configuration.
 - Data ingestion from multiple CSV sources.
@@ -25,25 +25,39 @@ This project follows a modular and reproducible data science workflow, from data
 ```text
 customer-churn-prediction/
 │
+├── docs/
+│   └── data_dictionary.md
+│
 ├── data/
-│   └── raw/
-|       ├── contract.csv
-|       ├── internet.csv
-|       ├── personal.csv
-│       └── phone.csv
+│   ├── raw/
+|   |   ├── contract.csv
+|   |   ├── internet.csv
+|   |   ├── personal.csv
+│   |   └── phone.csv
+│   └── interim/
+|       ├── contract_clean.csv
+|       ├── internet_clean.csv
+|       ├── personal_clean.csv
+│       └── phone_clean.csv
 │
 ├── src/
 │   └── data/
-│       └── load_data.py
-│
+│       ├── load_data.py
+|       ├── validation_rules.py
+|       ├── clean_data.py
+|       └── save_data.py
+|
 ├── tests/
+│   ├── test_load_csv.py
 │   ├── test_load_data.py
-│   └── test_clean_data.py
+│   ├── test_clean_data.py
+│   └── test_save_data.py
 │
 ├── .gitignore
 ├── requirements.txt
 ├── LICENSE
-└── README.md
+├── README.md
+└── run_pipeline.py
 ```
 
 ## Data Sources
@@ -108,7 +122,6 @@ pytest
 Planned improvements for upcoming versions:
 - Data integration
 - Data validation post integration
-- Data cleaning
 - Data validation post cleaning
 - Exploratory Data Analysis (EDA).
 - Feature engineering.

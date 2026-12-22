@@ -20,7 +20,7 @@ def run_pipeline():
 
     cleaned_data = clean_all_data(raw_data)
 
-    validate_all_data(raw_data, stage='cleaned')
+    validate_all_data(cleaned_data, stage='cleaned')
 
     save_clean_raw_data(
         cleaned_data,

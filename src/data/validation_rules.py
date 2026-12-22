@@ -19,9 +19,9 @@ CONTRACT_REQUIRED_COLUMNS: Sequence[str] = [
 
 CONTRACT_ALLOWED_VALUES: dict[str, Sequence[str | int]] = {
     "type": [
-        "month-to-month",
-        "one year",
-        "two year"
+        "month_to_month",
+        "one_year",
+        "two_year"
     ],
     "paperless_billing": [
         "yes",
@@ -56,8 +56,7 @@ CONTRACT_NOT_NULL_COLUMNS: Sequence[str] = [
     "customer_id",
     "begin_date",
     "type",
-    "monthly_charges",
-    "total_charges"
+    "monthly_charges"
 ]
 
 # Personal data rules
@@ -139,7 +138,7 @@ INTERNET_DATE_COLUMNS: Sequence[str] = [
 ]
 
 INTERNET_NOT_NULL_COLUMNS: Sequence[str] = [
-    "customer_id"
+    "customer_id",
     "internet_service",
     "online_security",
     "online_backup",

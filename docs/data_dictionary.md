@@ -1,8 +1,8 @@
 # Data Dictionary – Customer Churn Prediction
 
 **Project:** Customer Churn Prediction  
-**Dictionary Version:** 1.0.0  
-**Last updated:** 2026-12-04
+**Dictionary Version:** 1.0.1  
+**Last updated:** 2026-12-21
 
 ## 1. Purpose
 
@@ -39,7 +39,7 @@ Contains customer contract information.
 | paperless_billing | String | Paperless billing option | yes, no | Allowed | Standardize categories, Convert to string: 1 to 'yes', 0 to 'no' |
 | payment_method | String | Payment method option | Defined categories | Allowed | Standardize categories |
 | monthly_charges | Float | Monthly customer charges | Non-negative | Not allowed | Convert to numeric |
-| total_charges | Float | Total customer charges | Non-negative | Not allowed | Convert to numeric |
+| total_charges | Float | Total customer charges | Non-negative | Allowed | Convert to numeric |
 
 **Special rules:**
 - A 'no' value at `end_date` represents an active contract.
@@ -131,3 +131,4 @@ The following principles apply to all source datasets:
 | Version | Date | Description |
 |---|---|---|
 | 1.0.0 | 2026-12-04 | Initial data dictionary |
+| 1.0.1 | 2026-12-16 | Set 'Missing values' for total_charges in contract.csv to 'Allowed'

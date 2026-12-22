@@ -34,14 +34,23 @@ def validate_required_columns(df: pd.DataFrame, required_columns: Sequence[str])
 
 def validate_unique_column(df: pd.DataFrame, column: str) -> None:
     """Check that a column contains unique values."""
-
-    if df[column].duplicated().any():
+    column_name = next(
+        (
+            col for col in df.columns
+            if normalize_text_strings(col) == column
+        ),
+            None
+    )
+    if column_name is None:
+        raise ValueError(f"Column '{column}' not found in DataFrame.")
+    
+    if df[column_name].duplicated().any():
         duplicates = df.loc[
-            df[column].duplicated(keep=False), column
+            df[column_name].duplicated(keep=False), column_name
         ].unique().tolist()
 
         raise ValueError(
-            f"Duplicate values in {column}: {duplicates[:10]}"
+            f"Duplicate values in {column_name}: {duplicates[:10]}"
         )
 
 
@@ -66,14 +75,25 @@ def validate_allowed_values(
     """Check that columns contain only permitted values."""
 
     for column, values_set in allowed_values.items():
-
+        column_name = next(
+            (
+                col for col in df.columns
+                if normalize_text_strings(col) == column
+            ),
+            None
+        )
+        if column_name is None:
+            raise ValueError(
+                    f"Column '{column}' not found in DataFrame."
+            )
         if normalize_values:
             treated_values = {
-                normalize_text_strings(value) if isinstance(value, str) else value
+                normalize_text_strings(value)
+                if isinstance(value, str) else value
                 for value in values_set
             }
 
-            treated_column = df[column].map(
+            treated_column = df[column_name].map(
                 lambda value: (
                     normalize_text_strings(value)
                     if isinstance(value, str)
@@ -83,7 +103,7 @@ def validate_allowed_values(
 
         else:
             treated_values = set(values_set)
-            treated_column = df[column]
+            treated_column = df[column_name]
 
 
         invalid_mask = (
@@ -206,7 +226,7 @@ def validate_phone(df: pd.DataFrame, stage: str = 'raw') -> None:
             df, rules.CUSTOMER_ID_COLUMN
         )
         validate_not_null(
-            df, rules.INTERNET_NOT_NULL_COLUMNS
+            df, rules.PHONE_NOT_NULL_COLUMNS
         )
         validate_allowed_values(
             df, rules.PHONE_ALLOWED_VALUES

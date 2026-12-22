@@ -113,7 +113,7 @@ def validate_allowed_values(
 
         if invalid_mask.any():
             invalid = df.loc[
-                invalid_mask, column
+                invalid_mask, column_name
             ].unique().tolist()
 
             message = f"Invalid values in '{column}': {invalid[:10]}"

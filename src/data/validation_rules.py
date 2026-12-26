@@ -1,10 +1,12 @@
 # validation_rules.py
 
+from collections.abc import Sequence
+
 # General rules
 CUSTOMER_ID_COLUMN = "customer_id"
 
 # Contract data rules
-CONTRACT_REQUIRED_COLUMNS = [
+CONTRACT_REQUIRED_COLUMNS: Sequence[str] = [
     "customer_id",
     "begin_date",
     "end_date",
@@ -15,11 +17,11 @@ CONTRACT_REQUIRED_COLUMNS = [
     "total_charges"
 ]
 
-CONTRACT_ALLOWED_VALUES = {
+CONTRACT_ALLOWED_VALUES: dict[str, Sequence[str | int]] = {
     "type": [
-        "month-to-month",
-        "one year",
-        "two year"
+        "month_to_month",
+        "one_year",
+        "two_year"
     ],
     "paperless_billing": [
         "yes",
@@ -34,25 +36,31 @@ CONTRACT_ALLOWED_VALUES = {
 }
 
 
-CONTRACT_TEXT_COLUMNS = [
+CONTRACT_TEXT_COLUMNS: Sequence[str] = [
     "type",
     "paperless_billing",
     "payment_method"
 ]
 
-CONTRACT_NUMERIC_COLUMNS = [
+CONTRACT_NUMERIC_COLUMNS: Sequence[str] = [
     "monthly_charges",
     "total_charges"
 ]
 
-CONTRACT_DATE_COLUMNS = [
+CONTRACT_DATE_COLUMNS: Sequence[str] = [
     "begin_date",
     "end_date"
 ]
 
+CONTRACT_NOT_NULL_COLUMNS: Sequence[str] = [
+    "customer_id",
+    "begin_date",
+    "type",
+    "monthly_charges"
+]
 
 # Personal data rules
-PERSONAL_REQUIRED_COLUMNS = [
+PERSONAL_REQUIRED_COLUMNS: Sequence[str] = [
     "customer_id",
     "gender",
     "senior_citizen",
@@ -60,28 +68,37 @@ PERSONAL_REQUIRED_COLUMNS = [
     "dependents"
 ]
 
-PERSONAL_ALLOWED_VALUES = {
+PERSONAL_ALLOWED_VALUES: dict[str, Sequence[str | int]] = {
     "gender": ["male", "female"],
     "senior_citizen": [0, 1],
     "partner": ["yes", "no"],
     "dependents": ["yes", "no"]
 }
 
-PERSONAL_TEXT_COLUMNS = [
+PERSONAL_TEXT_COLUMNS: Sequence[str] = [
     "gender",
     "partner",
     "dependents"
 ]
 
-PERSONAL_NUMERIC_COLUMNS = [
+PERSONAL_NUMERIC_COLUMNS: Sequence[str] = [
     "senior_citizen"
 ]
 
-PERSONAL_DATE_COLUMNS: list = []
+PERSONAL_DATE_COLUMNS: Sequence[str] = [
+]
+
+PERSONAL_NOT_NULL_COLUMNS: Sequence[str] = [
+    "customer_id",
+    "gender",
+    "senior_citizen",
+    "partner",
+    "dependents"
+]
 
 
 # Internet data rules
-INTERNET_REQUIRED_COLUMNS = [
+INTERNET_REQUIRED_COLUMNS: Sequence[str] = [
     "customer_id",
     "internet_service",
     "online_security",
@@ -92,7 +109,7 @@ INTERNET_REQUIRED_COLUMNS = [
     "streaming_movies"
 ]
 
-INTERNET_ALLOWED_VALUES = {
+INTERNET_ALLOWED_VALUES: dict[str, Sequence[str | int]] = {
     "internet_service": ["dsl", "fiber_optic"],
     "online_security": ["yes", "no"],
     "online_backup": ["yes", "no"],
@@ -103,7 +120,8 @@ INTERNET_ALLOWED_VALUES = {
 
 }
 
-INTERNET_TEXT_COLUMNS = [
+INTERNET_TEXT_COLUMNS: Sequence[str] = [
+    "customer_id",
     "internet_service",
     "online_security",
     "online_backup",
@@ -113,24 +131,46 @@ INTERNET_TEXT_COLUMNS = [
     "streaming_movies"
 ]
 
-INTERNET_NUMERIC_COLUMNS: list = []
+INTERNET_NUMERIC_COLUMNS: Sequence[str] = [
+]
 
-INTERNET_DATE_COLUMNS: list = []
+INTERNET_DATE_COLUMNS: Sequence[str] = [
+]
+
+INTERNET_NOT_NULL_COLUMNS: Sequence[str] = [
+    "customer_id",
+    "internet_service",
+    "online_security",
+    "online_backup",
+    "device_protection",
+    "tech_support",
+    "streaming_tv",
+    "streaming_movies"
+
+]
+
 
 # Phone data rules
-PHONE_REQUIRED_COLUMNS = [
+PHONE_REQUIRED_COLUMNS: Sequence[str] = [
     "customer_id",
     "multiple_lines"
 ]
 
-PHONE_ALLOWED_VALUES = {
+PHONE_ALLOWED_VALUES: dict[str, Sequence[str | int]] = {
     "multiple_lines": ["yes", "no"]
 }
 
-PHONE_TEXT_COLUMNS = [
+PHONE_TEXT_COLUMNS: Sequence[str] = [
     "multiple_lines"
 ]
 
-PHONE_NUMERIC_COLUMNS: list = []
+PHONE_NUMERIC_COLUMNS: Sequence[str] = [
+]
 
-PHONE_DATE_COLUMNS: list = []
+PHONE_DATE_COLUMNS: Sequence[str] = [
+]
+
+PHONE_NOT_NULL_COLUMNS: Sequence[str] = [
+    "customer_id",
+    "multiple_lines"
+]

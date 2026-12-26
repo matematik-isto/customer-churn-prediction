@@ -18,19 +18,13 @@ def validate_required_columns(df: pd.DataFrame, required_columns: Sequence[str])
         for column in df.columns
     }
 
-    normalized_required = {
-        normalize_text_strings(column)
-        for column in required_columns
-    }
-
-    missing_columns = (
-        normalized_required - set(normalized_columns)
-    )
+    missing_columns = set(required_columns) - set(normalized_columns)
 
     if missing_columns:
         raise ValueError(
             f"Missing required columns: {sorted(missing_columns)}"
         )
+
 
 def validate_unique_column(df: pd.DataFrame, column: str) -> None:
     """Check that a column contains unique values."""

@@ -10,11 +10,21 @@ This project follows a modular and reproducible data science workflow, from data
 
 ## Project Status
 
-**Current version:** `v0.2.0`
+**Current version:** `v0.3.0`
 
-**Status:** Data cleaning implemented.
+**Status:** Data validation implemented.
 
-### Version 0.2.0 – Features
+### Version 0.3.0 - Features
+
+- Data validation of the raw files.
+- Unit tests for data validation.
+
+### Version 0.2.0 - Features
+
+- Raw data cleaning. 
+- Unit tests for data cleaning.
+
+### Version 0.1.0 – Features
 
 - Project structure and initial configuration.
 - Data ingestion from multiple CSV sources.
@@ -45,13 +55,18 @@ customer-churn-prediction/
 │       ├── load_data.py
 |       ├── validation_rules.py
 |       ├── clean_data.py
-|       └── save_data.py
+|       ├── save_data.py
+|       ├── text_utils.py
+|       └── validate_data.py
 |
 ├── tests/
 │   ├── test_load_csv.py
 │   ├── test_load_data.py
 │   ├── test_clean_data.py
-│   └── test_save_data.py
+│   ├── test_save_data.py
+│   ├── test_validate_all_data.py
+│   ├── test_validate_datasets.py
+│   └── test_validate_general.py
 │
 ├── .gitignore
 ├── requirements.txt

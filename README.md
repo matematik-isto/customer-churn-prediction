@@ -10,9 +10,16 @@ This project follows a modular and reproducible data science workflow, from data
 
 ## Project Status
 
-**Current version:** `v0.3.0`
+**Current version:** `v0.4.0`
 
-**Status:** Data validation implemented.
+**Status:** Data integration implemented.
+
+### Version 0.3.0 - Features
+
+- Data integration of the cleaned files.
+- Unit tests for data integration.
+- Updated validation rules.
+- Saved integrated data.
 
 ### Version 0.3.0 - Features
 
@@ -23,6 +30,7 @@ This project follows a modular and reproducible data science workflow, from data
 
 - Raw data cleaning. 
 - Unit tests for data cleaning.
+- Save clean data.
 
 ### Version 0.1.0 – Features
 
@@ -44,11 +52,13 @@ customer-churn-prediction/
 |   |   ├── internet.csv
 |   |   ├── personal.csv
 │   |   └── phone.csv
-│   └── interim/
-|       ├── contract_clean.csv
-|       ├── internet_clean.csv
-|       ├── personal_clean.csv
-│       └── phone_clean.csv
+│   ├── interim/
+|   |   ├── contract_clean.csv
+|   |   ├── internet_clean.csv
+|   |   ├── personal_clean.csv
+│   |   └── phone_clean.csv
+│   └── procesed/
+|       └── integrated_data.csv
 │
 ├── src/
 │   └── data/
@@ -57,6 +67,7 @@ customer-churn-prediction/
 |       ├── clean_data.py
 |       ├── save_data.py
 |       ├── text_utils.py
+|       ├── integrate_data.py
 |       └── validate_data.py
 |
 ├── tests/
@@ -66,7 +77,8 @@ customer-churn-prediction/
 │   ├── test_save_data.py
 │   ├── test_validate_all_data.py
 │   ├── test_validate_datasets.py
-│   └── test_validate_general.py
+│   ├── test_validate_general.py
+│   └── test_integrate_data.py
 │
 ├── .gitignore
 ├── requirements.txt
@@ -135,9 +147,7 @@ pytest
 ## Future Development
 
 Planned improvements for upcoming versions:
-- Data integration
-- Data validation post integration
-- Data validation post cleaning
+- Validate data types and ranges for numerical and date columns.
 - Exploratory Data Analysis (EDA).
 - Feature engineering.
 - Model training and evaluation.

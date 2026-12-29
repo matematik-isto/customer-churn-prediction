@@ -252,3 +252,19 @@ def validate_all_data(data: dict[str, pd.DataFrame], stage: str = 'raw') -> None
             )
 
         validator(data[name], stage)
+
+def validate_integrated_data(df: pd.DataFrame):
+    """Validate data, after merge. """
+    
+    validate_required_columns(
+        df, rules.FULL_DATA_REQUIRED_COLUMNS
+    )
+    validate_unique_column(
+            df, rules.CUSTOMER_ID_COLUMN
+        )
+    validate_not_null(
+            df, rules.FULL_DATA_NOT_NULL_COLUMNS
+        )
+    validate_allowed_values(
+            df, rules.FULL_DATA_ALLOWED_VALUES
+        )

@@ -14,7 +14,7 @@ This project follows a modular and reproducible data science workflow, from data
 
 **Status:** Data integration implemented.
 
-### Version 0.3.0 - Features
+### Version 0.4.0 - Features
 
 - Data integration of the cleaned files.
 - Unit tests for data integration.

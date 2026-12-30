@@ -38,3 +38,33 @@ def save_clean_raw_data(
         file_path = output_path / f"{name}_clean.csv"
 
         df.to_csv(file_path, index=False)
+
+def save_data(
+    data: pd.DataFrame,
+    output_dir: str | Path
+) -> None:
+    """Save processed DataFrame as a CSV file.
+
+    Args:
+        data: DataFrames.
+        output_dir: Directory where CSV file will be saved.
+
+    Raises:
+        ValueError: If invalid DataFrames.
+        OSError: If a file cannot be written.
+    """
+    if data is None:
+        raise ValueError("No data available to save.")
+
+    output_path = Path(output_dir)
+    output_path.mkdir(parents=True, exist_ok=True)
+
+    if not isinstance(data, pd.DataFrame):
+        raise ValueError(f"Expected a DataFrame.")
+
+    if data.empty:
+        raise ValueError(f"Cannot save empty DataFrame.")
+
+    file_path = output_path / f"integrated_data.csv"
+
+    data.to_csv(file_path, index=False)
